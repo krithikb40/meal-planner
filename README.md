@@ -55,15 +55,17 @@ Favorites:
 - Type any invalid input such as 'abc' which should prompt the output: Please enter a number from 1 to 9.
 
 ## Roadmap
-[x] Set up the Git repo and project folders
-[x] Recipe class (name + ingredients)
-[x] Weekly meal plan for lunch and dinner
-[x] Save and load recipes and the plan as text files
-[x] Grocery list that accounts for duplicate ingredients
-[x] Menu with input validation
+- Set up the Git repo and project folders (done)
+- Recipe class (name + ingredients) (done)
+- Weekly meal plan for lunch and dinner (done)
+- Save and load recipes and the plan as text files (done)
+- Grocery list that accounts for duplicate ingredients (done)
+- Menu with input validation (done)
 
 ## Schedule features
-[x] Favorites list for recipes I make often
+- Favorites list for recipes I make often (done)
+- Calorie Tracking
+- Dish recommendations based on frequents such as cuisine
 
 ## Demo
 Link to video: 
