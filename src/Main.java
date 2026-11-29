@@ -7,32 +7,39 @@ import java.util.Locale;
 public class Main {
     private static List<Recipe> recipes;
     private static MealPlan plan;
+    private static Favorites favorites;
+
 
     static void main() {
         // Wrapped in an ArrayList in order for recipes to be added and removed after loading.
         recipes = new ArrayList<>(Storage.loadRecipes());
         plan = Storage.loadPlan();
-
-        IO.println("=== Meal Planner ===");
+        favorites = Storage.loadFavorites();
+       
+       IO.println("=== Meal Planner ===");
         while (true) {
             IO.println("""
 
                     1. Add a recipe
                     2. View recipes
                     3. Delete a recipe
-                    4. Plan a meal
-                    5. View weekly plan
-                    6. Generate grocery list
-                    7. Quit""");
+                    4. Mark or unmark a favorite
+		    5. View favorites
+                    6. Plan a meal
+                    7. View weekly plan
+                    8. Generate grocery list
+                    9. Quit""");
 
             switch (readNumber("Choose an option: ", 1, 7)) {
                 case 1 -> addRecipe();
                 case 2 -> viewRecipes();
                 case 3 -> deleteRecipe();
-                case 4 -> planMeal();
-                case 5 -> viewPlan();
-                case 6 -> showGroceryList();
-                case 7 -> {
+		case 4 -> toggleFavorite();
+		case 5 -> viewFavorites();
+                case 6 -> planMeal();
+                case 7 -> viewPlan();
+                case 8 -> showGroceryList();
+                case 9 -> {
                     IO.println("Goodbye!");
                     return;
                 }
@@ -77,7 +84,7 @@ public class Main {
         }
         for (int i = 0; i < recipes.size(); i++) {
             Recipe r = recipes.get(i);
-            IO.println((i + 1) + ". " + r.name());
+            IO.println((i + 1) + ". " + r.name() + starFor(r.name()));
             r.ingredients().forEach(ing -> IO.println("     " + ing));
         }
     }
@@ -87,15 +94,52 @@ public class Main {
             IO.println("No recipes to delete.");
             return;
         }
+
         listRecipeNames();
         int index = readNumber("Recipe number to delete (0 to cancel): ", 0, recipes.size());
         if (index == 0) return;
-
         Recipe removed = recipes.remove(index - 1);
         plan.removeRecipe(removed.name());
+	favorites.remove(removed.name());
         Storage.saveRecipes(recipes);
         Storage.savePlan(plan);
+	Storage.saveFavorites(favorites);
         IO.println("Deleted " + removed.name() + ".");
+    }
+
+    private static void toggleFavorite() {
+        if (recipes.isEmpty()) {
+            IO.println("No recipes yet. Choose 1 to add one.");
+            return;
+        }
+        listRecipeNames();
+        int index = readNumber("Recipe number to mark or unmark (0 to cancel): ", 0, recipes.size());
+        if (index == 0) return;
+
+        String name = recipes.get(index - 1).name();
+        if (favorites.contains(name)) {
+            favorites.remove(name);
+            IO.println(name + " removed from favorites.");
+        } else {
+            favorites.add(name);
+            IO.println(name + " added to favorites.");
+        }
+        Storage.saveFavorites(favorites);
+    }
+
+    private static void viewFavorites() {
+        boolean found = false;
+        // Loops over the recipe list, not the favorites list, so the order matches option 2.
+        for (Recipe recipe : recipes) {
+            if (favorites.contains(recipe.name())) {
+                if (!found) IO.println("Favorites:");
+                IO.println("  * " + recipe.name());
+                found = true;
+            }
+        }
+        if (!found) {
+            IO.println("No favorites yet. Choose 4 to mark one.");
+        }
     }
 
     private static void planMeal() {
@@ -139,7 +183,7 @@ public class Main {
     private static void showGroceryList() {
         List<GroceryList.Item> list = GroceryList.build(plan, recipes);
         if (list.isEmpty()) {
-            IO.println("Your week is empty. Plan some meals first (option 4).");
+            IO.println("Your week is empty. Plan some meals first (option 6).");
             return;
         }
         IO.println("Grocery list:");
@@ -151,8 +195,13 @@ public class Main {
 
     private static void listRecipeNames() {
         for (int i = 0; i < recipes.size(); i++) {
-            IO.println((i + 1) + ". " + recipes.get(i).name());
+            String name = recipes.get(i).name();
+            IO.println((i + 1) + ". " + name + starFor(name));
         }
+    }
+
+    private static String starFor(String recipeName) {
+        return favorites.contains(recipeName) ? " *" : "";
     }
 
     // Locale.US keeps day names in English regardless of language the computer is set to.
