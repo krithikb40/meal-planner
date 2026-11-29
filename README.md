@@ -63,8 +63,8 @@ Favorites:
 [x] Grocery list that accounts for duplicate ingredients
 [x] Menu with input validation
 
-##Schedule features
+## Schedule features
 [x] Favorites list for recipes I make often
 
-##Demo
+## Demo
 Link to video: 
