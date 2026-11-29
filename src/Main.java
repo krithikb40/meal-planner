@@ -16,7 +16,7 @@ public class Main {
         plan = Storage.loadPlan();
         favorites = Storage.loadFavorites();
        
-       IO.println("*  Meal Planner *");
+       IO.println("* Meal Planner *");
         while (true) {
             IO.println("""
 
@@ -24,7 +24,7 @@ public class Main {
                     2. View recipes
                     3. Delete a recipe
                     4. Mark or unmark a favorite
-		                  5. View favorites
+    		                  5. View favorites
                     6. Plan a meal
                     7. View weekly plan
                     8. Generate grocery list
