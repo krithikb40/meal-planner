@@ -16,7 +16,7 @@ public class Main {
         plan = Storage.loadPlan();
         favorites = Storage.loadFavorites();
        
-       IO.println("=== Meal Planner ===");
+       IO.println("*  Meal Planner *");
         while (true) {
             IO.println("""
 
@@ -30,7 +30,7 @@ public class Main {
                     8. Generate grocery list
                     9. Quit""");
 
-            switch (readNumber("Choose an option: ", 1, 7)) {
+            switch (readNumber("Choose an option: ", 1, 9)) {
                 case 1 -> addRecipe();
                 case 2 -> viewRecipes();
                 case 3 -> deleteRecipe();
