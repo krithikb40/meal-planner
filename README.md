@@ -68,4 +68,4 @@ Favorites:
 - Dish recommendations based on frequents such as cuisine
 
 ## Demo
-Link to video: 
+Link to video:https://drive.google.com/file/d/1XKfZI3cInTOnx9PMJPPbbGBDxIVGT_Tm/view?usp=sharing
