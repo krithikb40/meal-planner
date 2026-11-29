@@ -10,6 +10,7 @@ import java.util.List;
 public class Storage {
     private static final Path RECIPES_FILE = Path.of("recipes.txt");
     private static final Path PLAN_FILE = Path.of("mealplan.txt");
+    private static final Path FAVORITES_FILE = Path.of("favorites.txt");
 
     public static void saveRecipes(List<Recipe> recipes) {
         var lines = new ArrayList<String>();
@@ -65,6 +66,21 @@ public class Storage {
         }
         return plan;
     }
+    
+    public static void saveFavorites(Favorites favorites) {
+        write(FAVORITES_FILE, favorites.names());
+    }
+
+    public static Favorites loadFavorites() {
+        Favorites favorites = new Favorites();
+        for (String line : read(FAVORITES_FILE)) {
+            if (!line.isBlank()) {
+                favorites.add(line.trim());
+            }
+        }
+        return favorites;
+    }
+
 
     private static List<String> read(Path file) {
         if (Files.notExists(file)) return List.of();
