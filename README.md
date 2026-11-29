@@ -16,7 +16,6 @@ so that dieting doesn't have to be boring.
 - saved data
 
 ## Future Plans
-- search recipes from API
 - pantry tracking
 - scale recipes by serving
 - nutrition/calorie information
