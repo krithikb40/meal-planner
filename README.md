@@ -19,7 +19,7 @@ To make meal planning easier for those who want to better their health
 
 ## Tech Stack
 - Language: Java
-- Libraries: Gson (JSON), Java HttpClient
-- Data Storage: JSON Files
+- Libraries:  Java HttpClient
+- Data Storage: txt Files
 - Data sourceL: TheMealDB API
-- Tools: IntelliJ, Terminal, Git/Github
+- Tools: Terminal, Git/Github
